@@ -7,11 +7,11 @@
 typeset -Z4 yy
 typeset -Z2 mm
 
-#for VAR in u10 v10 sp t2m d2m blh ; do 
-for VAR in cbh lcc mcc hcc tcc ; do 
-#for VAR in tp e ro tcw tcwv tcrw tciw tclw ; do
+for VAR in u10 v10 sp t2m d2m blh ; do 
+#for VAR in cbh lcc mcc hcc tcc ; do 
+#for VAR in tp e ro tcw tcwv tcrw tciw tclw tcsw ; do
 #for VAR in tsr tsrc ttr ttrc ; do 
-#for VAR in viiwd viiwe viivn vilwd vilwe vilvn vimdf viwve viwvn vimd ; do 
+#for VAR in viiwd viiwe viiwn vilwd vilwe vilwn vimdf viwve viwvn vimd ; do 
 
 PARAM="none"
 
@@ -39,6 +39,7 @@ if [[ $VAR == "tcwv"  ]] ; then  PARAM="total_column_water_vapour"; fi
 if [[ $VAR == "tcrw"  ]] ; then  PARAM="total_column_rain_water"; fi
 if [[ $VAR == "tciw"  ]] ; then  PARAM="total_column_cloud_ice_water"; fi
 if [[ $VAR == "tclw"  ]] ; then  PARAM="total_column_cloud_liquid_water"; fi
+if [[ $VAR == "tcsw"  ]] ; then  PARAM="total_column_snow_water"; fi
 
 # radiation
 if [[ $VAR == "tsr"  ]] ; then  PARAM="top_net_solar_radiation"; fi
@@ -49,10 +50,10 @@ if [[ $VAR == "ttrc" ]] ; then  PARAM="top_net_thermal_radiation_clear_sky"; fi
 # moisture flux
 if [[ $VAR == "viiwd" ]] ; then  PARAM="vertical_integral_of_divergence_of_cloud_frozen_water_flux"; fi
 if [[ $VAR == "viiwe" ]] ; then  PARAM="vertical_integral_of_eastward_cloud_frozen_water_flux"; fi
-if [[ $VAR == "viivn" ]] ; then  PARAM="vertical_integral_of_northward_cloud_frozen_water_flux"; fi
+if [[ $VAR == "viiwn" ]] ; then  PARAM="vertical_integral_of_northward_cloud_frozen_water_flux"; fi
 if [[ $VAR == "vilwd" ]] ; then  PARAM="vertical_integral_of_divergence_of_cloud_liquid_water_flux"; fi
 if [[ $VAR == "vilwe" ]] ; then  PARAM="vertical_integral_of_eastward_cloud_liquid_water_flux"; fi
-if [[ $VAR == "vilvn" ]] ; then  PARAM="vertical_integral_of_northward_cloud_liquid_water_flux"; fi
+if [[ $VAR == "vilwn" ]] ; then  PARAM="vertical_integral_of_northward_cloud_liquid_water_flux"; fi
 if [[ $VAR == "vimdf" ]] ; then  PARAM="vertical_integral_of_divergence_of_moisture_flux"; fi
 if [[ $VAR == "viwve" ]] ; then  PARAM="vertical_integral_of_eastward_water_vapour_flux"; fi
 if [[ $VAR == "viwvn" ]] ; then  PARAM="vertical_integral_of_northward_water_vapour_flux"; fi
