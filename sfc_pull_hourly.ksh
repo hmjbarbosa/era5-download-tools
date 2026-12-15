@@ -9,9 +9,10 @@ typeset -Z2 mm
 
 #for VAR in u10 v10 sp t2m d2m blh ; do 
 #for VAR in cbh lcc mcc hcc tcc ; do 
-#for VAR in tp e ro tcw tcwv tcrw tciw tclw tcsw ; do
+#for VAR in tp e ro tcw tcwv tclw ; do #tcrw tciw tclw tcsw ; do
 #for VAR in tsr tsrc ttr ttrc ; do 
-for VAR in viiwd viiwe viiwn vilwd vilwe vilwn vimdf viwve viwvn vimd ; do 
+#for VAR in vimdf viwve viwvn vimd ; do # viiwd viiwe viiwn vilwd vilwe vilwn  ; do 
+for VAR in u10 v10 sp t2m d2m blh cbh lcc mcc hcc tcc tp e ro tcw tcwv tclw tsr tsrc ttr ttrc vimdf viwve viwvn vimd ; do
 
 PARAM="none"
 
@@ -64,7 +65,7 @@ if [[ $PARAM == "none" ]] ; then echo "variable '$VAR' is not defined!"; exit; f
 
 yy=2014
 mm=1
-while [[ $((yy*100+mm)) -le 201512 ]]; do
+while [[ $((yy*100+mm)) -le 202512 ]]; do
 
     TAG="sfc_dt1h"
 
@@ -107,10 +108,11 @@ EOF
         echo "YEAR=$yy"
         echo "MONTH=$mm"
     
-	     chmod a+x pull_${VAR}$yy$mm.py
-	     ./pull_${VAR}$yy$mm.py
+	     chmod a+x pull_sfc_${VAR}$yy$mm.py
+	     ./pull_sfc_${VAR}$yy$mm.py
+	     rm pull_sfc_${VAR}$yy$mm.py
     else
-	     rm pull_${VAR}$yy$mm.py
+	     rm pull_sfc_${VAR}$yy$mm.py
     fi
 
     ((mm++))

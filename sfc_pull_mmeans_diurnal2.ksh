@@ -7,11 +7,12 @@
 typeset -Z4 yy
 typeset -Z2 mm
 
-for VAR in u10 v10 sp t2m d2m blh ; do 
+#for VAR in u10 v10 sp t2m d2m blh ; do 
 #for VAR in cbh lcc mcc hcc tcc ; do 
 #for VAR in tp e ro tcw tcwv tcrw tciw tclw tcsw ; do
 #for VAR in tsr tsrc ttr ttrc ; do 
 #for VAR in viiwd viiwe viiwn vilwd vilwe vilwn vimdf viwve viwvn vimd ; do 
+for VAR in u10 v10 sp t2m d2m blh cbh lcc mcc hcc tcc tp e ro tcw tcwv tcrw tciw tclw tcsw tsr tsrc ttr ttrc viiwd viiwe viiwn vilwd vilwe vilwn vimdf viwve viwvn vimd ; do
 
 PARAM="none"
 
@@ -62,7 +63,7 @@ if [[ $VAR == "vimd"  ]] ; then  PARAM="vertically_integrated_moisture_divergenc
 if [[ $PARAM == "none" ]] ; then echo "variable '$VAR' is not defined!"; exit; fi
 
 yy=1991
-while [[ $((yy)) -le 2020 ]]; do
+while [[ $((yy)) -le 2025 ]]; do
 
     TAG="sfc_mmeans_diurnal"
 
@@ -100,11 +101,11 @@ EOF
         echo "===================================================================="
         echo "YEAR=$yy"
     
-	     chmod a+x pullyear_${VAR}$yy.py
-	     ./pullyear_${VAR}$yy.py
-	     rm pullyear_${VAR}$yy.py
+	     chmod a+x pull_sfcmd_${VAR}$yy.py
+	     ./pull_sfcmd_${VAR}$yy.py
+	     rm pull_sfcmd_${VAR}$yy.py
     else
-	     rm pullyear_${VAR}$yy.py
+	     rm pull_sfcmd_${VAR}$yy.py
     fi
 
     ((yy++))
