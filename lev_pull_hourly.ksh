@@ -19,8 +19,8 @@ if [[ $VAR == "q"    ]] ; then  PARAM="specific_humidity" ; fi
 if [[ $VAR == "t"    ]] ; then  PARAM="temperature" ; fi
 if [[ $VAR == "u"    ]] ; then  PARAM="u_component_of_wind" ; fi
 if [[ $VAR == "v"    ]] ; then  PARAM="v_component_of_wind" ; fi
-if [[ $VAR == "pvor" ]] ; then  PARAM="potential_vorticity"  ; fi
-if [[ $VAR == "rvor" ]] ; then  PARAM="vorticity" ; fi
+if [[ $VAR == "pv"   ]] ; then  PARAM="potential_vorticity"  ; fi
+if [[ $VAR == "vo"   ]] ; then  PARAM="vorticity" ; fi
 if [[ $VAR == "ur"   ]] ; then  PARAM="relative_humidity" ; fi
 if [[ $VAR == "w"    ]] ; then  PARAM="vertical_velocity"; fi
 
